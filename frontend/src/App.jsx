@@ -1,9 +1,12 @@
 import React from 'react'
+import Navbar from './components/navbar/navbar'
 
 const App = () => {
   return (
-    <div>
-      <p>This is a React App! (Web btw!)</p>
+    <div className='app'>
+      <Navbar>
+        
+      </Navbar>
     </div>
   )
 }
