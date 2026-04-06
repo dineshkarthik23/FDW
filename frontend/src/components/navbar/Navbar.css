@@ -18,6 +18,11 @@
   font-size: 18px;
 }
 
+.navbar-menu .active {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .navbar-right {
   display: flex;
   gap: 40px;
