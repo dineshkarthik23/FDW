@@ -1,12 +1,12 @@
 import React from 'react'
 import Navbar from './components/navbar/navbar'
+import Home from './pages/Home/Home'
 
 const App = () => {
   return (
     <div className='app'>
-      <Navbar>
-        
-      </Navbar>
+      <Navbar />
+      <Home />
     </div>
   )
 }
