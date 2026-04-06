@@ -1,10 +1,10 @@
 .header {
-  height: 34vh;
-  margin: 30px 0;
+  min-height: clamp(340px, 36vw, 500px);
+  margin: 24px 0 34px;
   background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
   border-radius: 20px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
   position: relative;
 }
@@ -14,26 +14,31 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.5rem;
-  max-width: 500px;
+  align-items: flex-start;
+  text-align: left;
+  gap: clamp(14px, 1.6vw, 24px);
+  max-width: min(52%, 620px);
   z-index: 2;
   color: white;
-  padding: 0 50px;
+  padding: clamp(28px, 3.6vw, 56px) clamp(24px, 4vw, 60px);
 }
 
 .header-contents h2 {
-  font-size: 48px;
-  font-weight: 600;
+  font-size: clamp(34px, 4.2vw, 62px);
+  font-weight: 700;
   color: white;
-  line-height: 1.2;
+  line-height: 1.08;
   margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .header-contents p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.6;
   margin: 0;
+  font-weight: 500;
+  max-width: 32ch;
 }
 
 .header-contents button {
@@ -41,66 +46,98 @@
   padding: 15px 40px;
   border-radius: 50px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   background: white;
   color: #ff6b35;
   cursor: pointer;
   width: fit-content;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .header-contents button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 .header-img {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 50%;
+  width: 58%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center right;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    min-height: 360px;
+    margin: 20px 0 28px;
+  }
+
+  .header-contents {
+    max-width: 58%;
+    padding: 30px 30px;
+  }
+
+  .header-contents h2 {
+    font-size: clamp(30px, 4vw, 48px);
+  }
+
+  .header-img {
+    width: 54%;
+  }
 }
 
 @media (max-width: 768px) {
   .header {
-    height: 250px;
-    margin: 20px 0;
+    min-height: 320px;
+    margin: 16px 0 24px;
   }
 
   .header-contents {
-    padding: 0 30px;
-    max-width: 100%;
+    max-width: 64%;
+    padding: 24px 22px;
+    gap: 12px;
   }
 
   .header-contents h2 {
-    font-size: 32px;
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 700;
   }
 
   .header-contents p {
     font-size: 14px;
-    display: none;
+    max-width: 34ch;
   }
 
   .header-img {
-    width: 40%;
+    width: 50%;
   }
 }
 
 @media (max-width: 480px) {
   .header {
-    height: 200px;
-    margin: 20px 0;
+    min-height: 250px;
+    margin: 14px 0 20px;
     border-radius: 15px;
   }
 
   .header-contents {
-    padding: 0 20px;
+    max-width: 100%;
+    padding: 20px 16px;
+    gap: 12px;
   }
 
   .header-contents h2 {
-    font-size: 24px;
+    font-size: clamp(22px, 7.6vw, 30px);
+    font-weight: 700;
+  }
+
+  .header-contents p {
+    font-size: 12px;
+    display: none;
   }
 
   .header-contents button {
@@ -109,6 +146,6 @@
   }
 
   .header-img {
-    width: 50%;
+    width: 56%;
   }
 }
