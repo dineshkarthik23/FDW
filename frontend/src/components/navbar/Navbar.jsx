@@ -3,15 +3,29 @@ import './Navbar.css'
 import { assets } from '../../assets/assets'
 
 const Navbar = () => {
-  const [menu,setMenu] = useState("menu");
+  const [menu, setMenu] = useState("home")
+
+  const handleScroll = (sectionId) => {
+    setMenu(sectionId)
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
+  const handleLogoClick = () => {
+    setMenu("home")
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className='navbar'>
-      <img src={assets.logo} alt="" className='logo' />
+      <img src={assets.logo} alt="" className='logo' onClick={handleLogoClick} style={{ cursor: 'pointer' }} />
       <ul className='navbar-menu'>
-        <li onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""} >Home</li>
-        <li onClick={() => setMenu("menu")} className={menu === "menu" ? "active" : ""}>Menu</li>
-        <li onClick={() => setMenu("mobile-app")} className={menu === "mobile-app" ? "active" : ""}>Mobile-App</li>
-        <li onClick={() => setMenu("contact us")} className={menu === "contact us" ? "active" : ""}>Contact us</li>
+        <li onClick={() => handleScroll("home")} className={menu === "home" ? "active" : ""}>Home</li>
+        <li onClick={() => handleScroll("explore-menu")} className={menu === "explore-menu" ? "active" : ""}>Menu</li>
+        <li onClick={() => handleScroll("app-download")} className={menu === "app-download" ? "active" : ""}>Mobile-App</li>
+        <li onClick={() => handleScroll("footer")} className={menu === "footer" ? "active" : ""}>Contact us</li>
       </ul>
       <div className='navbar-right'>
         <img src={assets.search_icon} alt=""/>

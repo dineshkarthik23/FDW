@@ -11,11 +11,19 @@ const Home = () => {
 
   return (
     <div>
-      <Header />
-      <ExploreMenu category={category} setCategory={setCategory} />
+      <div id="home">
+        <Header />
+      </div>
+      <div id="explore-menu">
+        <ExploreMenu category={category} setCategory={setCategory} />
+      </div>
       <FoodDisplay category={category} />
-      <AppDownload />
-      <Footer />
+      <div id="app-download">
+        <AppDownload />
+      </div>
+      <div id="footer">
+        <Footer />
+      </div>
     </div>
   )
 }
